@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35122.118
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tip-Top", "Tip-Top\Tip-Top.csproj", "{FB45D66A-3934-4721-9B6B-3504889467EC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tip-Top", "Tip-Top\Tip-Top.csproj", "{FB45D66A-3934-4721-9B6B-3504889467EC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{B758B14C-9B29-4FA0-9424-F53EF7A77796}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DAL", "DAL\DAL.csproj", "{B758B14C-9B29-4FA0-9424-F53EF7A77796}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
