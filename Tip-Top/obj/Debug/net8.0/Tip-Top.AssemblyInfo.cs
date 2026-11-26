@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Tip-Top")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4b5b698ff8e903e34c1c7f2fa11605f667a9b4e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5d4fcd852b9677509a1f32cf92d4e3ed3f2e6b61")]
 [assembly: System.Reflection.AssemblyProductAttribute("Tip-Top")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Tip-Top")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
