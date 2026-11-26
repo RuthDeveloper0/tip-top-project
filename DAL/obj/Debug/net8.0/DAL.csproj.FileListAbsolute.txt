@@ -12,3 +12,4 @@ C:\Users\אפרים\source\repos\Tip-Top\DAL\obj\Debug\net8.0\refint\DAL.dll
 C:\Users\אפרים\source\repos\Tip-Top\DAL\obj\Debug\net8.0\DAL.pdb
 C:\Users\אפרים\source\repos\Tip-Top\DAL\obj\Debug\net8.0\DAL.genruntimeconfig.cache
 C:\Users\אפרים\source\repos\Tip-Top\DAL\obj\Debug\net8.0\ref\DAL.dll
+C:\Users\אפרים\source\repos\Tip-Top\DAL\obj\Debug\net8.0\DAL.sourcelink.json

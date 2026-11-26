@@ -136,3 +136,4 @@ C:\Users\אפרים\source\repos\Tip-Top\Tip-Top\obj\Debug\net8.0\refint\Tip-Top
 C:\Users\אפרים\source\repos\Tip-Top\Tip-Top\obj\Debug\net8.0\Tip-Top.pdb
 C:\Users\אפרים\source\repos\Tip-Top\Tip-Top\obj\Debug\net8.0\Tip-Top.genruntimeconfig.cache
 C:\Users\אפרים\source\repos\Tip-Top\Tip-Top\obj\Debug\net8.0\ref\Tip-Top.dll
+C:\Users\אפרים\source\repos\Tip-Top\Tip-Top\obj\Debug\net8.0\Tip-Top.sourcelink.json
