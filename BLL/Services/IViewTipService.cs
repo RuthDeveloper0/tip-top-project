@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DTO;
 
-namespace BLL.Services
+namespace BLL.Services;
+
+public interface IViewTipService
 {
-    internal interface IViewTipService
-    {
-    }
+    Task<TipViewDTO?> GetByIdAsync(int id);
+    Task<List<TipViewDTO>> GetAllAsync();
+    Task<List<TipViewDTO>> GetByTipIdAsync(int tipId);
+    // מחזיר null כשהצפייה לא נספרת (תורם בטיפ שלו / אותה שיחה כבר צפתה)
+    Task<TipViewDTO?> CreateAsync(CreateTipViewDTO dto);
+    Task<bool> DeleteAsync(int id);
 }

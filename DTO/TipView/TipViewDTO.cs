@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace DTO;
 
-namespace DTO.TipView
+public class TipViewDTO
 {
-    internal class TipViewDTO
-    {
-    }
+    public int ViewId { get; set; }
+    public int TipId { get; set; }
+    public int? UserId { get; set; }
+    public string SessionId { get; set; } = string.Empty;
+    public DateTime ViewedAt { get; set; }
 }

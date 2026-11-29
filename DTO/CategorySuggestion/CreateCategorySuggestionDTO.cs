@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.CategorySuggestion
+namespace DTO;
+
+public class CreateCategorySuggestionDTO
 {
-    internal class CreateCategorySuggestionDTO
-    {
-    }
+    public int? UserId { get; set; }
+
+    [Required, EmailAddress, StringLength(100)]
+    public string SuggesterEmail { get; set; } = string.Empty;
+
+    [Required, StringLength(50)]
+    public string SuggestedName { get; set; } = string.Empty;
 }

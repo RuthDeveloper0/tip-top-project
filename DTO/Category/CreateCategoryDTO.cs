@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.Category
+namespace DTO;
+
+public class CreateCategoryDTO
 {
-    internal class CreateCategoryDTO
-    {
-    }
+    [Required, StringLength(50)]
+    public string Name { get; set; } = string.Empty;
+
+    [StringLength(255)]
+    public string? ImagePath { get; set; }
 }

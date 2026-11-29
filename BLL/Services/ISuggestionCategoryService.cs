@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DTO;
 
-namespace BLL.Services
+namespace BLL.Services;
+
+public interface ISuggestionCategoryService
 {
-    internal interface ISuggestionCategoryService
-    {
-    }
+    Task<CategorySuggestionDTO?> GetByIdAsync(int id);
+    Task<List<CategorySuggestionDTO>> GetAllAsync();
+    Task<List<CategorySuggestionDTO>> GetByStatusAsync(string status);
+    Task<List<CategorySuggestionDTO>> GetByUserIdAsync(int userId);
+    Task<CategorySuggestionDTO> CreateAsync(CreateCategorySuggestionDTO dto);
+    // החלטת מנהל (approved / rejected)
+    Task<CategorySuggestionDTO?> UpdateAsync(int id, UpdateCategorySuggestionDTO dto);
+    Task<bool> DeleteAsync(int id);
 }

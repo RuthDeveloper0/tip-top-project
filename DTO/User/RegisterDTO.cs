@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.User
+namespace DTO;
+
+public class RegisterDTO
 {
-    internal class RegisterDTO
-    {
-    }
+    [Required, StringLength(20, MinimumLength = 3)]
+    public string Username { get; set; } = string.Empty;
+
+    [Required, EmailAddress, StringLength(100)]
+    public string Email { get; set; } = string.Empty;
+
+    [Required, MinLength(6), StringLength(100)]
+    public string Password { get; set; } = string.Empty;
 }

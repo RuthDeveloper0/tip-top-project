@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.Subscription
+namespace DTO;
+
+public class CreateSubscriptionDTO
 {
-    internal class CreateSubscriptionDTO
-    {
-    }
+    [Required]
+    public int UserId { get; set; }
+
+    [Required]
+    public int CategoryId { get; set; }
 }

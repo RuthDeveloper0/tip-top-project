@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.Raiting
+namespace DTO;
+
+public class CreateRatingDTO
 {
-    internal class CreateRatingDTO
-    {
-    }
+    [Required]
+    public int TipId { get; set; }
+
+    [Range(1, 5)]
+    public int Score { get; set; }
 }

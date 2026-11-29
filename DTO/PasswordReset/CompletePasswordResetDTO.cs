@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.PasswordReset
+namespace DTO;
+
+public class CompletePasswordResetDTO
 {
-    internal class CompletePasswordResetDTO
-    {
-    }
+    [Required]
+    public string Token { get; set; } = string.Empty;
+
+    [Required, MinLength(6), StringLength(100)]
+    public string NewPassword { get; set; } = string.Empty;
 }

@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.Comment
+namespace DTO;
+
+public class CreateCommentDTO
 {
-    internal class CreateCommentDTO
-    {
-    }
+    [Required]
+    public int TipId { get; set; }
+
+    [Required]
+    public int UserId { get; set; }
+
+    [Required, StringLength(500)]
+    public string Content { get; set; } = string.Empty;
 }

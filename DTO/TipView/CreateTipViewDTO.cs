@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.TipView
+namespace DTO;
+
+public class CreateTipViewDTO
 {
-    internal class CreateTipViewDTO
-    {
-    }
+    [Required]
+    public int TipId { get; set; }
+
+    public int? UserId { get; set; }
+
+    [Required, StringLength(64)]
+    public string SessionId { get; set; } = string.Empty;
 }

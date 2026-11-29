@@ -1,12 +1,83 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AutoMapper;
+using DAL.Models;
+using DAL.Repositories;
+using DTO;
 
-namespace BLL.Services
+namespace BLL.Services;
+
+public class TipService : ITipService
 {
-    internal class TipService
+    private readonly ITipsRepository _repo;
+    private readonly IMapper _mapper;
+
+    public TipService(ITipsRepository repo, IMapper mapper)
     {
+        _repo = repo;
+        _mapper = mapper;
     }
+
+    public async Task<TipDTO?> GetByIdAsync(int id)
+    {
+        var entity = await _repo.GetByIdAsync(id);
+        return entity == null ? null : _mapper.Map<TipDTO>(entity);
+    }
+
+    public async Task<List<TipDTO>> GetAllAsync()
+    {
+        var list = await _repo.GetAllAsync();
+        return _mapper.Map<List<TipDTO>>(list);
+    }
+
+    public async Task<List<TipDTO>> GetByCategoryIdAsync(int categoryId)
+    {
+        var list = await _repo.GetByCategoryIdAsync(categoryId);
+        return _mapper.Map<List<TipDTO>>(list);
+    }
+
+    public async Task<List<TipDTO>> GetByUserIdAsync(int userId)
+    {
+        var list = await _repo.GetByUserIdAsync(userId);
+        return _mapper.Map<List<TipDTO>>(list);
+    }
+
+    public async Task<List<TipDTO>> SearchByTitleAsync(string text)
+    {
+        var list = await _repo.SearchByTitleAsync(text);
+        return _mapper.Map<List<TipDTO>>(list);
+    }
+
+    public async Task<List<TipDTO>> GetTopRatedAsync(int count)
+    {
+        var list = await _repo.GetTopRatedAsync(count);
+        return _mapper.Map<List<TipDTO>>(list);
+    }
+
+    public async Task<List<TipDTO>> GetMostViewedAsync(int count)
+    {
+        var list = await _repo.GetMostViewedAsync(count);
+        return _mapper.Map<List<TipDTO>>(list);
+    }
+
+    public async Task<TipDTO> CreateAsync(CreateTipDTO dto)
+    {
+        var entity = _mapper.Map<Tip>(dto);
+        entity.ViewCount = 0;
+        entity.RatingCount = 0;
+        entity.RatingAvg = 0;
+
+        var added = await _repo.AddAsync(entity);
+        return _mapper.Map<TipDTO>(added);
+    }
+
+    public async Task<TipDTO?> UpdateAsync(int id, UpdateTipDTO dto)
+    {
+        var entity = await _repo.GetByIdAsync(id);
+        if (entity == null) return null;
+
+        _mapper.Map(dto, entity);
+        var updated = await _repo.UpdateAsync(entity);
+        return updated == null ? null : _mapper.Map<TipDTO>(updated);
+    }
+
+    public Task<bool> DeleteAsync(int id) => _repo.DeleteAsync(id);
 }

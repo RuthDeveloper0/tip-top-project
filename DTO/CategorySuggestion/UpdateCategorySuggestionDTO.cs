@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.CategorySuggestion
+namespace DTO;
+
+// החלטת מנהל: Status = approved / rejected
+public class UpdateCategorySuggestionDTO
 {
-    internal class UpdateCategorySuggestionDTO
-    {
-    }
+    [Required]
+    public string Status { get; set; } = string.Empty;
+
+    // קוד המנהל שהחליט
+    public int? DecidedByUserId { get; set; }
+
+    [StringLength(255)]
+    public string? RejectionReason { get; set; }
 }

@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.User
+namespace DTO;
+
+public class LoginDTO
 {
-    internal class LoginDTO
-    {
-    }
+    // שם משתמש או מייל
+    [Required]
+    public string UsernameOrEmail { get; set; } = string.Empty;
+
+    [Required]
+    public string Password { get; set; } = string.Empty;
 }

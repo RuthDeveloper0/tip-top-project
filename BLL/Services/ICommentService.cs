@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DTO;
 
-namespace BLL.Services
+namespace BLL.Services;
+
+public interface ICommentService
 {
-    internal interface ICommentService
-    {
-    }
+    Task<CommentDTO?> GetByIdAsync(int id);
+    Task<List<CommentDTO>> GetAllAsync();
+    Task<List<CommentDTO>> GetByTipIdAsync(int tipId);
+    Task<List<CommentDTO>> GetByUserIdAsync(int userId);
+    Task<CommentDTO> CreateAsync(CreateCommentDTO dto);
+    Task<CommentDTO?> UpdateAsync(int id, UpdateCommentDTO dto);
+    Task<bool> DeleteAsync(int id);
 }

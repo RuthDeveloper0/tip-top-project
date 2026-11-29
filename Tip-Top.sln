@@ -7,6 +7,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tip-Top", "Tip-Top\Tip-Top.
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DAL", "DAL\DAL.csproj", "{B758B14C-9B29-4FA0-9424-F53EF7A77796}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTO", "DTO\DTO.csproj", "{3D8A7B55-051B-4E53-B764-5B157B6748AA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL", "BLL\BLL.csproj", "{8DD95E78-0932-4578-B495-6F888BE597FE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +25,14 @@ Global
 		{B758B14C-9B29-4FA0-9424-F53EF7A77796}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B758B14C-9B29-4FA0-9424-F53EF7A77796}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B758B14C-9B29-4FA0-9424-F53EF7A77796}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3D8A7B55-051B-4E53-B764-5B157B6748AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3D8A7B55-051B-4E53-B764-5B157B6748AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3D8A7B55-051B-4E53-B764-5B157B6748AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3D8A7B55-051B-4E53-B764-5B157B6748AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8DD95E78-0932-4578-B495-6F888BE597FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8DD95E78-0932-4578-B495-6F888BE597FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8DD95E78-0932-4578-B495-6F888BE597FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8DD95E78-0932-4578-B495-6F888BE597FE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

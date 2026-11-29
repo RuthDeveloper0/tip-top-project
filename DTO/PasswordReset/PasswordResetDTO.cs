@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace DTO;
 
-namespace DTO.PasswordReset
+public class PasswordResetDTO
 {
-    internal class PasswordResetDTO
-    {
-    }
+    public int ResetId { get; set; }
+    public int UserId { get; set; }
+    public DateTime ExpiresAt { get; set; }
+    public bool Used { get; set; }
+    public DateTime CreatedAt { get; set; }
 }

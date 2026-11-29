@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace DTO.PasswordReset
+namespace DTO;
+
+public class CreatePasswordResetDTO
 {
-    internal class CreatePasswordResetDTO
-    {
-    }
+    [Required, EmailAddress, StringLength(100)]
+    public string Email { get; set; } = string.Empty;
 }

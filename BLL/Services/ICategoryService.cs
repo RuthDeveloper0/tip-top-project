@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using DTO;
 
-namespace BLL.Services
+namespace BLL.Services;
+
+public interface ICategoryService
 {
-    internal interface ICategoryService
-    {
-    }
+    Task<CategoryDTO?> GetByIdAsync(int id);
+    Task<List<CategoryDTO>> GetAllAsync();
+    Task<CategoryDTO> CreateAsync(CreateCategoryDTO dto);
+    Task<CategoryDTO?> UpdateAsync(int id, UpdateCategoryDTO dto);
+    Task<bool> DeleteAsync(int id);
 }
