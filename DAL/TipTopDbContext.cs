@@ -5,23 +5,11 @@ namespace DAL
 {
     public class TipTopDbContext : DbContext
     {
-        // 1. בנאי ריק עבור צרכי Migrations
-        public TipTopDbContext()
-        {
-        }
+        
 
-        // 2. הבנאי הרגיל עבור ה-Dependency Injection בריצה הרגילה
+        //  הבנאי הרגיל עבור ה-Dependency Injection בריצה הרגילה
         public TipTopDbContext(DbContextOptions<TipTopDbContext> options) : base(options)
         {
-        }
-
-        // הגדרת ספק הנתונים ומחרוזת החיבור עבור פעולות Design-time (כמו Migrations)
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=TipsWebsiteDB;Trusted_Connection=True;TrustServerCertificate=True;");
-            }
         }
 
         // אוספים עבור הטבלאות

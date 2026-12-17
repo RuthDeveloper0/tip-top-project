@@ -9,9 +9,13 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDbContext<TipTopDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// ?????? ?????? ????? ?????? ?????? ConnectionStrings__DefaultConnection
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "??? ????? ?????? ConnectionStrings__DefaultConnection");
 
+builder.Services.AddDbContext<TipTopDbContext>(options =>
+    options.UseSqlServer(connectionString));
 builder.Services.AddBllServices();
 
 // CORS ל-React (שנה פורט לפי הצורך: 3000 ל-CRA, 5173 ל-Vite)
