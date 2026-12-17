@@ -22,6 +22,7 @@ public static class ServiceExtensions
         services.AddScoped<IUsersRepository, UsersRepository>();
 
         // Services
+        services.AddScoped<IMediaService, MediaService>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<ICommentService, CommentService>();
         services.AddScoped<IRatingService, RatingService>();

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using AutoMapper;
 using BLL.Mapping;
 using BLL.Services;
@@ -12,7 +13,9 @@ namespace Tip_Top.Tests.Services;
 
 public class TipServiceTests
 {
-    private readonly Mock<ITipsRepository> _repoMock;
+    private readonly Mock<ITipsRepository> _repoMock;   
+    private readonly Mock<IMediaService> _mediaMock;
+
     private readonly IMapper _mapper;
     private readonly TipService _service;
 
@@ -25,7 +28,8 @@ public class TipServiceTests
             NullLoggerFactory.Instance);
         _mapper = config.CreateMapper();
 
-        _service = new TipService(_repoMock.Object, _mapper);
+        _mediaMock = new Mock<IMediaService>();
+        _service = new TipService(_repoMock.Object, _mapper, _mediaMock.Object);
     }
 
     [Fact]
@@ -171,5 +175,29 @@ public class TipServiceTests
         Assert.NotNull(result);
         Assert.Empty(result);
         _repoMock.Verify(r => r.SearchByTitleAsync("hello"), Times.Once);
+    }
+
+    // העלאת טיף עם סרטון – הנתיב שהחזיר MediaService נשמר בטיף
+    [Fact]
+    public async Task CreateWithVideoAsync_ValidVideo_SavesTipWithVideoPath()
+    {
+        // Arrange
+        var dto = new CreateTipDTO { CategoryId = 1, UserId = 5, Title = "טיף עם סרטון", Description = "תיאור" };
+        var video = new Mock<IFormFile>().Object;
+
+        _mediaMock
+            .Setup(m => m.SaveFileAsync(video, "tips"))
+            .ReturnsAsync("media/tips/abc.mp4");
+        _repoMock
+            .Setup(r => r.AddAsync(It.IsAny<Tip>()))
+            .ReturnsAsync((Tip t) => t);
+
+        // Act
+        var result = await _service.CreateWithVideoAsync(dto, video);
+
+        // Assert
+        Assert.Equal("media/tips/abc.mp4", result.MediaPath);
+        Assert.Equal("video", result.MediaType);
+        _mediaMock.Verify(m => m.SaveFileAsync(video, "tips"), Times.Once);
     }
 }
